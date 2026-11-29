@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Fisika SMA Kelas XII — 40 Pilihan Ganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:active {
+      transform: scale(0.992);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-800">
+  <!-- Top Accent Bar ala Google Form Modern -->
+  <div class="h-2.5 w-full bg-gradient-to-r from-brand-800 via-brand-600 to-cyan-500"></div>
+
+  <!-- Sticky Progress & Navigation Bar -->
+  <header id="stickyBar" class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 shadow-sm">
+    <div class="mx-auto max-w-4xl px-4 py-3 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 font-semibold text-slate-700">
+          <span class="inline-flex h-2.5 w-2.5 rounded-full bg-brand-600"></span>
+          <span>Progres: <strong id="answeredCountText" class="text-brand-700">0</strong> / 40 Terjawab</span>
+          <span id="remainingBadge" class="hidden rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 sm:inline-block">
+            Sisa: 40
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="progressPercentText" class="font-bold text-brand-700">0%</span>
+          <button
+            type="button"
+            id="jumpNavigatorBtn"
+            onclick="toggleJumpDrawer()"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 active:bg-slate-100"
+          >
+            <span>Navigasi Soal</span>
+            <svg class="h-3.5 w-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div
+          id="progressBarFill"
+          class="h-full w-0 rounded-full bg-gradient-to-r from-brand-600 to-cyan-500 transition-all duration-300 ease-out"
+        ></div>
+      </div>
+
+      <!-- Quick Jump Number Grid Drawer -->
+      <div id="jumpDrawer" class="mt-3 hidden rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span class="font-semibold text-slate-700">Lompat ke Nomor Soal (1–40):</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-brand-600"></span> Terjawab</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded border border-slate-300 bg-white"></span> Belum</span>
+            <span id="legendCorrect" class="hidden items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-emerald-600"></span> Benar</span>
+            <span id="legendWrong" class="hidden items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-rose-600"></span> Salah</span>
+          </div>
+        </div>
+        <div id="jumpGrid" class="grid grid-cols-8 gap-1.5 sm:grid-cols-10 md:grid-cols-20"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+    <!-- Form Title & Identity Card -->
+    <section class="mb-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
+      <div class="border-t-8 border-brand-700 p-5 sm:p-7">
+        <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-200">
+          <span>Fisika SMA • Kelas XII Kurikulum Merdeka / K-13</span>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          Latihan Soal Fisika Kelas XII (40 Soal Pilihan Ganda)
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          Mencakup materi Listrik Dinamis (DC), Listrik Statis, Medan Magnet, Induksi Elektromagnetik, Arus Bolak-Balik (AC), Radiasi Elektromagnetik, Relativitas Khusus, Fenomena Kuantum, serta Fisika Inti &amp; Radioaktivitas. Klik <strong>Kirim / Selesai &amp; Lihat Nilai</strong> di bagian bawah untuk melihat skor dan pembahasan rumus lengkap.
+        </p>
+
+        <!-- Petunjuk Singkat -->
+        <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs text-slate-600 sm:text-sm">
+          <strong class="font-semibold text-slate-800">Petunjuk Pengerjaan:</strong> Gunakan konstanta standar bila tidak disebutkan di soal: <em>k</em> = 9×10⁹ N·m²/C², <em>e</em> = 1,6×10⁻¹⁹ C, <em>μ</em>₀ = 4π×10⁻⁷ Wb/(A·m), <em>c</em> = 3×10⁸ m/s, dan <em>h</em> = 6,63×10⁻³⁴ J·s.
+        </div>
+
+        <!-- Optional Participant Identity -->
+        <div class="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
+          <div>
+            <label for="participantName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Nama Peserta <span class="font-normal normal-case text-slate-400">(Opsional)</span>
+            </label>
+            <input
+              type="text"
+              id="participantName"
+              placeholder="Contoh: Muhammad Rizky Pratama"
+              class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            />
+          </div>
+          <div>
+            <label for="participantClass" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Kelas <span class="font-normal normal-case text-slate-400">(Opsional)</span>
+            </label>
+            <input
+              type="text"
+              id="participantClass"
+              placeholder="Contoh: XII MIPA 1 / XII F-2"
+              class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Score Summary Card (Shown After Submission) -->
+    <section id="resultSummaryCard" class="mb-6 hidden rounded-2xl border-2 border-brand-200 bg-white p-5 shadow-md sm:p-7">
+      <div class="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Hasil Penilaian Kuis Fisika</p>
+          <h2 id="resultParticipantTitle" class="mt-1 text-lg font-bold text-slate-900 sm:text-xl">
+            Ringkasan Nilai Peserta
+          </h2>
+          <p id="resultAchievementBadge" class="mt-2 inline-flex items-center rounded-full px-3 py-1 text-xs font-bold"></p>
+        </div>
+        <div class="flex items-baseline gap-2 rounded-2xl bg-brand-50 px-5 py-3.5 ring-1 ring-brand-200">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Nilai Akhir</span>
+          <span id="scoreValue" class="text-4xl font-extrabold text-brand-700 sm:text-5xl">0</span>
+          <span class="text-sm font-semibold text-brand-600">/ 100</span>
+        </div>
+      </div>
+
+      <!-- Breakdown Counters -->
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 text-center">
+          <div class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Benar</div>
+          <div id="correctCountDisplay" class="mt-1 text-2xl font-extrabold text-emerald-700">0</div>
+        </div>
+        <div class="rounded-xl border border-rose-200 bg-rose-50/80 p-3.5 text-center">
+          <div class="text-xs font-semibold uppercase tracking-wide text-rose-700">Salah</div>
+          <div id="wrongCountDisplay" class="mt-1 text-2xl font-extrabold text-rose-700">0</div>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 text-center">
+          <div class="text-xs font-semibold uppercase tracking-wide text-amber-700">Tidak Dijawab</div>
+          <div id="unansweredCountDisplay" class="mt-1 text-2xl font-extrabold text-amber-700">0</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-center">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Total Soal</div>
+          <div class="mt-1 text-2xl font-extrabold text-slate-800">40</div>
+        </div>
+      </div>
+
+      <p id="resultEncouragementText" class="mt-4 rounded-xl bg-slate-50 p-3.5 text-sm leading-relaxed text-slate-700"></p>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="retryQuiz()"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700 active:bg-brand-800"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Ulangi Latihan</span>
+        </button>
+        <button
+          type="button"
+          onclick="setFilter('all')"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          Lihat Semua Pembahasan
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm sm:px-5">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter soal">
+        <button
+          type="button"
+          id="filter-all"
+          onclick="setFilter('all')"
+          class="filter-btn rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition sm:text-sm"
+        >
+          Semua Soal (40)
+        </button>
+        <button
+          type="button"
+          id="filter-unanswered"
+          onclick="setFilter('unanswered')"
+          class="filter-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:text-sm"
+        >
+          Belum Dijawab (<span id="filterUnansweredNum">40</span>)
+        </button>
+        <button
+          type="button"
+          id="filter-wrong"
+          onclick="setFilter('wrong')"
+          class="filter-btn hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 sm:text-sm"
+        >
+          Jawaban Salah Saja (<span id="filterWrongNum">0</span>)
+        </button>
+        <button
+          type="button"
+          id="filter-correct"
+          onclick="setFilter('correct')"
+          class="filter-btn hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 sm:text-sm"
+        >
+          Jawaban Benar Saja (<span id="filterCorrectNum">0</span>)
+        </button>
+      </div>
+      <div id="activeFilterInfo" class="text-xs font-medium text-slate-500">
+        Menampilkan seluruh soal 1–40
+      </div>
+    </div>
+
+    <!-- Questions Container -->
+    <form id="quizForm" onsubmit="event.preventDefault(); submitQuiz();" class="space-y-4 sm:space-y-5">
+      <div id="questionsContainer" class="space-y-4 sm:space-y-5"></div>
+
+      <!-- Empty Filter State -->
+      <div id="emptyFilterState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+        <p class="text-base font-bold text-slate-800">Tidak ada soal pada filter ini</p>
+        <p id="emptyFilterDesc" class="mt-1 text-sm text-slate-500">Semua soal sudah dijawab atau tidak ada soal yang sesuai.</p>
+        <button
+          type="button"
+          onclick="setFilter('all')"
+          class="mt-4 inline-flex items-center rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+        >
+          Tampilkan Semua Soal
+        </button>
+      </div>
+
+      <!-- Submit & Reset Action Footer -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p class="text-sm font-bold text-slate-900" id="submitHelperTitle">Siap mengumpulkan jawaban?</p>
+            <p class="text-xs text-slate-500 sm:text-sm" id="submitHelperDesc">
+              Nilai otomatis (skala 0–100), kunci jawaban, dan pembahasan rumus akan langsung ditampilkan.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onclick="retryQuiz()"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 active:bg-slate-100"
+            >
+              Ulangi Latihan
+            </button>
+            <button
+              type="submit"
+              id="submitBtn"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition hover:bg-brand-700 active:bg-brand-800"
+            >
+              <span>Kirim / Selesai &amp; Lihat Nilai</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-4xl px-4">
+      Latihan Soal Fisika SMA Kelas XII • Listrik Statis &amp; Dinamis, Elektromagnetisme, Relativitas, Kuantum &amp; Fisika Inti (40 Butir)
+    </div>
+  </footer>
+
+  <!-- Custom Notice Modal (Non-blocking alternative to alert/confirm) -->
+  <div id="noticeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+      <h3 id="noticeTitle" class="text-lg font-bold text-slate-900">Konfirmasi Pengumpulan</h3>
+      <p id="noticeMessage" class="mt-2 text-sm leading-relaxed text-slate-600"></p>
+      <div id="noticeActions" class="mt-6 flex flex-wrap justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // 40 Soal Fisika SMA Kelas XII lengkap dengan notasi/satuan fisika rapi dan pembahasan langkah perhitungan
+    const QUESTIONS = [
+      // --- BAB 1: LISTRIK DINAMIS / ARUS SEARAH (1–5) ---
+      {
+        id: 1,
+        topik: "Listrik Dinamis (DC)",
+        question: "Sebuah penghantar berhambatan 12 Ω dialiri arus listrik tetap sebesar 2,5 A selama 4 menit. Jumlah muatan listrik dan energi listrik yang mengalir melalui penghantar tersebut berturut-turut adalah ....",
+        options: {
+          A: "10 C dan 300 J",
+          B: "600 C dan 18.000 J",
+          C: "600 C dan 7.200 J",
+          D: "300 C dan 9.000 J",
+          E: "150 C dan 4.500 J"
+        },
+        answer: "B",
+        explanation: "Diketahui R = 12 Ω, I = 2,5 A, t = 4 menit = 240 s. Muatan listrik: Q = I × t = 2,5 × 240 = 600 C. Energi listrik: W = I² × R × t = (2,5)² × 12 × 240 = 6,25 × 2.880 = 18.000 J."
+      },
+      {
+        id: 2,
+        topik: "Listrik Dinamis (DC)",
+        question: "Tiga buah resistor masing-masing bernilai R₁ = 6 Ω, R₂ = 12 Ω, dan R₃ = 4 Ω. Resistor R₁ dan R₂ dirangkai paralel, kemudian diserikan dengan R₃ dan dihubungkan ke sumber tegangan 16 V berhambatan dalam 0 Ω. Besar kuat arus yang mengalir pada R₁ adalah ....",
+        options: {
+          A: "0,67 A",
+          B: "1,33 A",
+          C: "2,00 A",
+          D: "2,67 A",
+          E: "4,00 A"
+        },
+        answer: "B",
+        explanation: "Hambatan paralel Rp = (6 × 12)/(6 + 12) = 72/18 = 4 Ω. Hambatan total Rtot = Rp + R₃ = 4 + 4 = 8 Ω. Arus total I = V / Rtot = 16 / 8 = 2 A. Tegangan paralel Vp = I × Rp = 2 × 4 = 8 V. Maka arus pada R₁ adalah I₁ = Vp / R₁ = 8 / 6 ≈ 1,33 A."
+      },
+      {
+        id: 3,
+        topik: "Listrik Dinamis (DC)",
+        question: "Sebuah rangkaian satu loop terdiri atas dua sumber GGL masing-masing E₁ = 12 V (r₁ = 0,5 Ω) dan E₂ = 4 V (r₂ = 0,5 Ω) yang dipasang berlawanan kutubnya, serta hambatan luar R = 3 Ω. Besar kuat arus listrik dalam rangkaian tersebut adalah ....",
+        options: {
+          A: "1,0 A",
+          B: "2,0 A",
+          C: "3,0 A",
+          D: "4,0 A",
+          E: "5,3 A"
+        },
+        answer: "B",
+        explanation: "Berdasarkan Hukum II Kirchhoff: ΣE + Σ(I·R) = 0. Karena kutub berlawanan, E_total = E₁ − E₂ = 12 − 4 = 8 V. Hambatan total = r₁ + r₂ + R = 0,5 + 0,5 + 3 = 4 Ω. Jadi I = 8 V / 4 Ω = 2,0 A."
+      },
+      {
+        id: 4,
+        topik: "Listrik Dinamis (DC)",
+        question: "Pada sebuah rumah terpasang 4 lampu masing-masing 25 W menyala 10 jam/hari, sebuah TV 100 W menyala 5 jam/hari, dan setrika 300 W menyala 2 jam/hari. Jika tarif listrik Rp1.500,00 per kWh, biaya listrik selama 30 hari adalah ....",
+        options: {
+          A: "Rp63.000,00",
+          B: "Rp76.500,00",
+          C: "Rp94.500,00",
+          D: "Rp105.000,00",
+          E: "Rp112.500,00"
+        },
+        answer: "C",
+        explanation: "Energi per hari: Lampu = 4 × 25 W × 10 jam = 1.000 Wh; TV = 100 W × 5 jam = 500 Wh; Setrika = 300 W × 2 jam = 600 Wh. Total harian = 2.100 Wh = 2,1 kWh. Selama 30 hari = 2,1 × 30 = 63 kWh. Biaya = 63 × Rp1.500 = Rp94.500,00."
+      },
+      {
+        id: 5,
+        topik: "Listrik Dinamis (DC)",
+        question: "Sebuah amperemeter mempunyai batas ukur maksimum 100 mA dan hambatan dalam 18 Ω. Agar alat tersebut dapat digunakan untuk mengukur kuat arus hingga 1,0 A, harus dipasang hambatan shunt secara ....",
+        options: {
+          A: "seri sebesar 2 Ω",
+          B: "paralel sebesar 2 Ω",
+          C: "seri sebesar 162 Ω",
+          D: "paralel sebesar 162 Ω",
+          E: "paralel sebesar 9 Ω"
+        },
+        answer: "B",
+        explanation: "Kelipatan batas ukur n = I / Iₐ = 1,0 A / 0,1 A = 10. Untuk memperbesar batas ukur amperemeter dipasang hambatan shunt secara paralel: Rsh = Rₐ / (n − 1) = 18 / (10 − 1) = 18 / 9 = 2 Ω."
+      },
+
+      // --- BAB 2: LISTRIK STATIS (6–11) ---
+      {
+        id: 6,
+        topik: "Listrik Statis",
+        question: "Dua muatan titik masing-masing q₁ = +4×10⁻⁶ C dan q₂ = −9×10⁻⁶ C terpisah di udara pada jarak 30 cm. Jika k = 9×10⁹ N·m²/C², besar dan jenis gaya Coulomb yang bekerja pada kedua muatan adalah ....",
+        options: {
+          A: "3,6 N tarik-menarik",
+          B: "3,6 N tolak-menolak",
+          C: "1,08 N tarik-menarik",
+          D: "1,08 N tolak-menolak",
+          E: "36 N tarik-menarik"
+        },
+        answer: "A",
+        explanation: "r = 30 cm = 0,3 m = 3×10⁻¹ m → r² = 9×10⁻² m². F = k·|q₁·q₂| / r² = (9×10⁹ × 4×10⁻⁶ × 9×10⁻⁶) / (9×10⁻²) = (324×10⁻³) / (9×10⁻²) = 3,6 N. Karena muatan berlawanan tanda (+ dan −), gaya bersifat tarik-menarik."
+      },
+      {
+        id: 7,
+        topik: "Listrik Statis",
+        question: "Dua muatan A = +2 μC dan B = +8 μC berada pada jarak 12 cm satu sama lain. Letak titik P yang kuat medan listriknya bernilai nol adalah ....",
+        options: {
+          A: "4 cm dari A dan 8 cm dari B",
+          B: "8 cm dari A dan 4 cm dari B",
+          C: "6 cm dari A dan 6 cm dari B",
+          D: "4 cm di sebelah kiri A",
+          E: "12 cm di sebelah kanan B"
+        },
+        answer: "A",
+        explanation: "Karena kedua muatan sejenis (+), titik E = 0 terletak di antara A dan B serta lebih dekat ke muatan yang lebih kecil (A). Misal jarak dari A = x, maka dari B = (12 − x). E_A = E_B → √q_A / x = √q_B / (12 − x) → √2 / x = √8 / (12 − x) → 1/x = 2/(12 − x) → 2x = 12 − x → x = 4 cm dari A (dan 8 cm dari B)."
+      },
+      {
+        id: 8,
+        topik: "Listrik Statis",
+        question: "Sebuah bola konduktor berongga berjari-jari 10 cm diberi muatan listrik sebesar +5×10⁻⁸ C. Besar potensial listrik pada titik yang berjarak 5 cm dari pusat bola adalah ....",
+        options: {
+          A: "0 V",
+          B: "2.250 V",
+          C: "4.500 V",
+          D: "9.000 V",
+          E: "45.000 V"
+        },
+        answer: "C",
+        explanation: "Pada bola konduktor berongga, potensial listrik di dalam bola (r ≤ R) sama dengan potensial di permukaan bola (r = R = 0,1 m). Jadi V = k·q / R = (9×10⁹ × 5×10⁻⁸) / 0,1 = 450 / 0,1 = 4.500 V."
+      },
+      {
+        id: 9,
+        topik: "Listrik Statis",
+        question: "Sebuah partikel bermassa 2×10⁻⁶ kg dan bermuatan +4×10⁻⁸ C bergerak melintasi beda potensial listrik sebesar 500 V dari keadaan diam. Kecepatan akhir partikel tersebut adalah ....",
+        options: {
+          A: "2 m/s",
+          B: "√20 m/s",
+          C: "10 m/s",
+          D: "20 m/s",
+          E: "40 m/s"
+        },
+        answer: "B",
+        explanation: "Berdasarkan kekekalan energi: ΔEk = q·ΔV → ½ m·v² = q·ΔV → ½ (2×10⁻⁶) v² = (4×10⁻⁸)(500) → 10⁻⁶ v² = 2×10⁻⁵ → v² = 20 → v = √20 m/s (≈ 4,47 m/s)."
+      },
+      {
+        id: 10,
+        topik: "Listrik Statis",
+        question: "Tiga buah kapasitor masing-masing berkapasitas C₁ = 3 μF, C₂ = 6 μF, dan C₃ = 2 μF. Kapasitor C₁ dan C₂ dirangkai seri, kemudian hasilnya diparalelkan dengan C₃. Jika rangkaian dihubungkan ke sumber tegangan 12 V, energi total yang tersimpan adalah ....",
+        options: {
+          A: "144 μJ",
+          B: "288 μJ",
+          C: "432 μJ",
+          D: "576 μJ",
+          E: "864 μJ"
+        },
+        answer: "B",
+        explanation: "Kapasitas seri C_s = (3 × 6)/(3 + 6) = 18/9 = 2 μF. Kapasitas total paralel C_tot = C_s + C₃ = 2 + 2 = 4 μF. Energi tersimpan W = ½ C_tot · V² = ½ × 4 μF × 12² = 2 × 144 = 288 μJ."
+      },
+      {
+        id: 11,
+        topik: "Listrik Statis",
+        question: "Sebuah kapasitor keping sejajar di udara memiliki kapasitas C₀ = 20 μF. Jika jarak antarkeping diperkecil menjadi setengah semula dan ruang antarkeping diisi bahan dielektrik dengan konstanta εᵣ = 4, kapasitas kapasitor sekarang menjadi ....",
+        options: {
+          A: "40 μF",
+          B: "80 μF",
+          C: "120 μF",
+          D: "160 μF",
+          E: "320 μF"
+        },
+        answer: "D",
+        explanation: "Kapasitas keping sejajar C = εᵣ · ε₀ · A / d. Karena εᵣ' = 4 dan d' = ½ d, maka C' = (4 / ½) C₀ = 8 × 20 μF = 160 μF."
+      },
+
+      // --- BAB 3: MEDAN MAGNET (12–16) ---
+      {
+        id: 12,
+        topik: "Medan Magnet",
+        question: "Seutas kawat lurus panjang dialiri arus listrik sebesar 5 A. Jika μ₀ = 4π×10⁻⁷ Wb/(A·m), besar induksi magnetik pada titik yang berjarak 2 cm dari kawat tersebut adalah ....",
+        options: {
+          A: "2,5×10⁻⁵ T",
+          B: "5,0×10⁻⁵ T",
+          C: "1,0×10⁻⁴ T",
+          D: "2,0×10⁻⁴ T",
+          E: "5,0×10⁻⁴ T"
+        },
+        answer: "B",
+        explanation: "a = 2 cm = 2×10⁻² m. Induksi magnetik kawat lurus panjang: B = (μ₀ · I) / (2π · a) = (4π×10⁻⁷ × 5) / (2π × 2×10⁻²) = (2×10⁻⁷ × 5) / (2×10⁻²) = 5,0×10⁻⁵ T."
+      },
+      {
+        id: 13,
+        topik: "Medan Magnet",
+        question: "Sebuah solenoida panjangnya 40 cm memiliki 800 lilitan dan dialiri arus listrik 2 A. Besar induksi magnetik di pusat solenoida tersebut adalah ....",
+        options: {
+          A: "4π×10⁻⁴ T",
+          B: "8π×10⁻⁴ T",
+          C: "1,6π×10⁻³ T",
+          D: "3,2π×10⁻³ T",
+          E: "6,4π×10⁻³ T"
+        },
+        answer: "C",
+        explanation: "L = 40 cm = 0,4 m, N = 800, I = 2 A. B_pusat = (μ₀ · I · N) / L = (4π×10⁻⁷ × 2 × 800) / 0,4 = (6,4π×10⁻⁴) / 0,4 = 1,6π×10⁻³ T."
+      },
+      {
+        id: 14,
+        topik: "Medan Magnet",
+        question: "Dua kawat sejajar berjarak 10 cm dialiri arus listrik searah masing-masing I₁ = 4 A dan I₂ = 6 A. Besar dan arah gaya magnetik per satuan panjang yang dialami kedua kawat adalah ....",
+        options: {
+          A: "2,4×10⁻⁵ N/m tolak-menolak",
+          B: "4,8×10⁻⁵ N/m tarik-menarik",
+          C: "4,8×10⁻⁵ N/m tolak-menolak",
+          D: "9,6×10⁻⁵ N/m tarik-menarik",
+          E: "9,6×10⁻⁵ N/m tolak-menolak"
+        },
+        answer: "B",
+        explanation: "a = 10 cm = 0,1 m. F/L = (μ₀ · I₁ · I₂) / (2π · a) = (4π×10⁻⁷ × 4 × 6) / (2π × 0,1) = (2×10⁻⁷ × 24) / 0,1 = 4,8×10⁻⁵ N/m. Karena arus searah, kedua kawat saling tarik-menarik."
+      },
+      {
+        id: 15,
+        topik: "Medan Magnet",
+        question: "Sebuah elektron (q = −1,6×10⁻¹⁹ C) bergerak ke arah timur dengan kelajuan 5×10⁶ m/s memasuki medan magnetik homogen 0,4 T yang berarah masuk bidang kertas (menjauhi pengamat). Besar dan arah gaya Lorentz yang dialami elektron adalah ....",
+        options: {
+          A: "3,2×10⁻¹³ N ke utara",
+          B: "3,2×10⁻¹³ N ke selatan",
+          C: "3,2×10⁻¹³ N ke barat",
+          D: "1,6×10⁻¹³ N ke utara",
+          E: "1,6×10⁻¹³ N ke selatan"
+        },
+        answer: "B",
+        explanation: "F = |q|·v·B·sin 90° = 1,6×10⁻¹⁹ × 5×10⁶ × 0,4 = 3,2×10⁻¹³ N. Dengan kaidah tangan kanan: v ke timur (jempol), B masuk bidang (4 jari), untuk muatan positif gaya ke utara, sehingga untuk elektron (muatan negatif) gaya Lorentz berarah ke selatan."
+      },
+      {
+        id: 16,
+        topik: "Medan Magnet",
+        question: "Sebuah proton bergerak tegak lurus memasuki medan magnetik homogen B sehingga membentuk lintasan melingkar berjari-jari R. Jika kecepatan proton diperbesar menjadi 2 kali semula sementara medan magnetik B tetap, jari-jari lintasannya menjadi ....",
+        options: {
+          A: "¼ R",
+          B: "½ R",
+          C: "R",
+          D: "2 R",
+          E: "4 R"
+        },
+        answer: "D",
+        explanation: "Gaya Lorentz bertindak sebagai gaya sentripetal: q·v·B = m·v² / R → R = (m·v) / (q·B). Karena R berbanding lurus dengan v, jika v menjadi 2 kali semula maka R' = 2 R."
+      },
+
+      // --- BAB 4: INDUKSI ELEKTROMAGNETIK (17–21) ---
+      {
+        id: 17,
+        topik: "Induksi Elektromagnetik",
+        question: "Sebuah kumparan terdiri atas 200 lilitan mengalami perubahan fluks magnetik dari 8×10⁻³ Wb menjadi 2×10⁻³ Wb dalam selang waktu 0,04 sekon. Besar GGL induksi rata-rata yang timbul pada ujung-ujung kumparan adalah ....",
+        options: {
+          A: "15 V",
+          B: "30 V",
+          C: "40 V",
+          D: "50 V",
+          E: "60 V"
+        },
+        answer: "B",
+        explanation: "Menurut Hukum Faraday: ε = −N · (ΔΦ / Δt) = −200 × ((2×10⁻³ − 8×10⁻³) / 0,04) = −200 × (−6×10⁻³ / 0,04) = 200 × 0,15 = 30 V."
+      },
+      {
+        id: 18,
+        topik: "Induksi Elektromagnetik",
+        question: "Batang konduktor PQ sepanjang 50 cm digerakkan tegak lurus memotong medan magnetik homogen 0,8 T dengan kelajuan 6 m/s. Besar GGL induksi yang timbul pada batang PQ adalah ....",
+        options: {
+          A: "1,2 V",
+          B: "2,4 V",
+          C: "4,8 V",
+          D: "12 V",
+          E: "24 V"
+        },
+        answer: "B",
+        explanation: "l = 50 cm = 0,5 m, B = 0,8 T, v = 6 m/s. GGL induksi pada kawat bergerak: ε = B · l · v · sin 90° = 0,8 × 0,5 × 6 = 2,4 V."
+      },
+      {
+        id: 19,
+        topik: "Induksi Elektromagnetik",
+        question: "Sebuah induktor dengan induktansi diri 0,4 H dialiri arus yang berubah secara beraturan dari 6 A menjadi 1 A dalam waktu 0,05 s. Besar GGL induksi diri yang timbul pada induktor adalah ....",
+        options: {
+          A: "10 V",
+          B: "20 V",
+          C: "40 V",
+          D: "50 V",
+          E: "80 V"
+        },
+        answer: "C",
+        explanation: "ε = −L · (ΔI / Δt) = −0,4 × ((1 − 6) / 0,05) = −0,4 × (−5 / 0,05) = 0,4 × 100 = 40 V."
+      },
+      {
+        id: 20,
+        topik: "Induksi Elektromagnetik",
+        question: "Sebuah transformator step-down memiliki jumlah lilitan primer 1.200 lilitan dan lilitan sekunder 300 lilitan. Kumparan primer dihubungkan ke tegangan 220 V dan arus primer 0,5 A. Jika efisiensi trafo 80%, besar kuat arus pada kumparan sekunder adalah ....",
+        options: {
+          A: "1,2 A",
+          B: "1,6 A",
+          C: "2,0 A",
+          D: "2,5 A",
+          E: "4,0 A"
+        },
+        answer: "B",
+        explanation: "Pada trafo: Vp / Vs = Np / Ns → 220 / Vs = 1.200 / 300 = 4 → Vs = 55 V. Efisiensi η = (Ps / Pp) × 100% → 0,8 = (Vs · Is) / (Vp · Ip) = (55 · Is) / (220 × 0,5) = (55 · Is) / 110 → 0,8 = 0,5 · Is → Is = 1,6 A."
+      },
+      {
+        id: 21,
+        topik: "Induksi Elektromagnetik",
+        question: "Menurut Hukum Lenz, arah arus induksi yang timbul dalam suatu penghantar tertutup adalah sedemikian rupa sehingga ....",
+        options: {
+          A: "selalu searah dengan arah medan magnetik luar",
+          B: "menghasilkan medan magnetik yang menentang perubahan fluks magnetik penyebabnya",
+          C: "memperbesar perubahan fluks magnetik yang sedang berlangsung",
+          D: "tidak bergantung pada laju perubahan fluks magnetik",
+          E: "hanya muncul jika penghantar bergerak sejajar garis gaya magnet"
+        },
+        answer: "B",
+        explanation: "Hukum Lenz menyatakan bahwa arah arus induksi selalu menimbulkan medan magnetik induksi yang menentang perubahan fluks magnetik yang menghasilkannya (ditandai tanda negatif pada ε = −N ΔΦ/Δt)."
+      },
+
+      // --- BAB 5: ARUS BOLAK-BALIK / AC (22–26) ---
+      {
+        id: 22,
+        topik: "Arus Bolak-Balik (AC)",
+        question: "Sebuah sumber tegangan bolak-balik memiliki persamaan V(t) = 200√2 sin(100πt) volt. Nilai tegangan efektif dan frekuensi sumber AC tersebut berturut-turut adalah ....",
+        options: {
+          A: "200 V dan 50 Hz",
+          B: "200 V dan 100 Hz",
+          C: "200√2 V dan 50 Hz",
+          D: "100√2 V dan 50 Hz",
+          E: "282,8 V dan 100 Hz"
+        },
+        answer: "A",
+        explanation: "Dari V(t) = V_max sin(ωt), diperoleh V_max = 200√2 V dan ω = 100π rad/s. Tegangan efektif V_ef = V_max / √2 = 200√2 / √2 = 200 V. Frekuensi f = ω / (2π) = 100π / (2π) = 50 Hz."
+      },
+      {
+        id: 23,
+        topik: "Arus Bolak-Balik (AC)",
+        question: "Rangkaian seri RLC terdiri atas resistor R = 60 Ω, induktor dengan reaktansi induktif X_L = 120 Ω, dan kapasitor dengan reaktansi kapasitif X_C = 40 Ω. Jika rangkaian dihubungkan ke sumber tegangan efektif 200 V, besar impedansi dan arus efektifnya adalah ....",
+        options: {
+          A: "80 Ω dan 2,5 A",
+          B: "100 Ω dan 2,0 A",
+          C: "140 Ω dan 1,43 A",
+          D: "220 Ω dan 0,91 A",
+          E: "100 Ω dan 2,8 A"
+        },
+        answer: "B",
+        explanation: "Impedansi Z = √[R² + (X_L − X_C)²] = √[60² + (120 − 40)²] = √[3.600 + 6.400] = √10.000 = 100 Ω. Kuat arus efektif I_ef = V_ef / Z = 200 / 100 = 2,0 A."
+      },
+      {
+        id: 24,
+        topik: "Arus Bolak-Balik (AC)",
+        question: "Pada suatu rangkaian seri RLC diketahui nilai R = 40 Ω, X_L = 90 Ω, dan X_C = 60 Ω. Besar faktor daya (cos φ) dan sifat rangkaian tersebut adalah ....",
+        options: {
+          A: "0,6 dan bersifat kapasitif",
+          B: "0,8 dan bersifat induktif",
+          C: "0,8 dan bersifat kapasitif",
+          D: "0,6 dan bersifat induktif",
+          E: "1,0 dan bersifat resistif"
+        },
+        answer: "B",
+        explanation: "Z = √[40² + (90 − 60)²] = √[1.600 + 900] = √2.500 = 50 Ω. Faktor daya cos φ = R / Z = 40 / 50 = 0,8. Karena X_L > X_C (90 Ω > 60 Ω), rangkaian bersifat induktif (tegangan mendahului arus)."
+      },
+      {
+        id: 25,
+        topik: "Arus Bolak-Balik (AC)",
+        question: "Suatu rangkaian seri RLC tersusun atas resistor 50 Ω, induktor 0,2 H, dan kapasitor 50 μF. Frekuensi sudut resonansi rangkaian tersebut adalah ....",
+        options: {
+          A: "100 rad/s",
+          B: "250 rad/s",
+          C: "316 rad/s",
+          D: "500 rad/s",
+          E: "1.000 rad/s"
+        },
+        answer: "C",
+        explanation: "Saat resonansi X_L = X_C → ω = 1 / √(L · C). Diketahui L = 0,2 H dan C = 50×10⁻⁶ F = 5×10⁻⁵ F. L·C = 0,2 × 5×10⁻⁵ = 10⁻⁵ s². Maka ω = 1 / √(10⁻⁵) = √10⁵ = 100√10 ≈ 316 rad/s."
+      },
+      {
+        id: 26,
+        topik: "Arus Bolak-Balik (AC)",
+        question: "Sebuah rangkaian RLC dihubungkan pada tegangan efektif 120 V menghasilkan arus efektif 2,5 A dengan sudut fase antara tegangan dan arus sebesar 37° (cos 37° = 0,8). Daya sesungguhnya (daya aktif) yang diserap rangkaian adalah ....",
+        options: {
+          A: "180 W",
+          B: "240 W",
+          C: "300 W",
+          D: "360 W",
+          E: "480 W"
+        },
+        answer: "B",
+        explanation: "Daya sesungguhnya pada rangkaian AC: P = V_ef · I_ef · cos φ = 120 × 2,5 × 0,8 = 300 × 0,8 = 240 W."
+      },
+
+      // --- BAB 6: RADIASI ELEKTROMAGNETIK (27–29) ---
+      {
+        id: 27,
+        topik: "Radiasi Elektromagnetik",
+        question: "Urutan spektrum gelombang elektromagnetik dari frekuensi terbesar ke frekuensi terkecil yang benar adalah ....",
+        options: {
+          A: "gelombang radio – inframerah – cahaya tampak – sinar-X – sinar gamma",
+          B: "sinar gamma – sinar-X – ultraviolet – cahaya tampak – inframerah – gelombang mikro",
+          C: "sinar gamma – ultraviolet – sinar-X – cahaya tampak – gelombang radio",
+          D: "sinar-X – sinar gamma – cahaya tampak – ultraviolet – gelombang mikro",
+          E: "gelombang mikro – cahaya tampak – ultraviolet – sinar-X – sinar gamma"
+        },
+        answer: "B",
+        explanation: "Urutan spektrum gelombang elektromagnetik dari frekuensi terbesar (panjang gelombang terkecil) ke frekuensi terkecil adalah: sinar gamma → sinar-X → ultraviolet → cahaya tampak → inframerah → gelombang mikro → gelombang radio."
+      },
+      {
+        id: 28,
+        topik: "Radiasi Elektromagnetik",
+        question: "Sifat umum yang dimiliki oleh seluruh gelombang elektromagnetik saat merambat di ruang hampa adalah ....",
+        options: {
+          A: "merupakan gelombang longitudinal yang memerlukan medium",
+          B: "dibelokkan oleh medan listrik dan medan magnetik",
+          C: "merupakan gelombang transversal dengan kelajuan konstan c = 3×10⁸ m/s",
+          D: "kelajuannya bergantung pada besar frekuensinya di ruang hampa",
+          E: "tidak dapat mengalami peristiwa polarisasi maupun difraksi"
+        },
+        answer: "C",
+        explanation: "Semua gelombang elektromagnetik adalah gelombang transversal (medan E dan B saling tegak lurus serta tegak lurus arah rambat), tidak bermuatan sehingga tidak dibelokkan medan listrik/magnet, dan merambat di ruang hampa dengan kelajuan c = 3×10⁸ m/s."
+      },
+      {
+        id: 29,
+        topik: "Radiasi Elektromagnetik",
+        question: "Jenis radiasi elektromagnetik yang dimanfaatkan untuk mensterilkan peralatan medis, mendeteksi keretakan logam pada industri, serta membantu pembentukan vitamin D pada kulit secara berturut-turut adalah ....",
+        options: {
+          A: "sinar gamma, sinar-X, dan sinar ultraviolet",
+          B: "sinar inframerah, gelombang mikro, dan sinar-X",
+          C: "sinar ultraviolet, gelombang radio, dan sinar gamma",
+          D: "sinar-X, sinar inframerah, dan cahaya tampak",
+          E: "gelombang mikro, sinar gamma, dan sinar ultraviolet"
+        },
+        answer: "A",
+        explanation: "Sinar gamma berdaya tembus sangat tinggi digunakan untuk sterilisasi alat medis/pangan; sinar-X digunakan untuk pemindaian medis dan mendeteksi cacat/retak logam; sinar ultraviolet (UV-B) membantu sintesis vitamin D."
+      },
+
+      // --- BAB 7: RELATIVITAS KHUSUS (30–33) ---
+      {
+        id: 30,
+        topik: "Relativitas Khusus",
+        question: "Sebuah pesawat antariksa bergerak dengan kelajuan 0,8c relatif terhadap pengamat di Bumi. Jika panjang pesawat ketika diam di Bumi adalah 50 m, panjang pesawat yang terukur oleh pengamat di Bumi saat bergerak adalah ....",
+        options: {
+          A: "20 m",
+          B: "30 m",
+          C: "32 m",
+          D: "40 m",
+          E: "83,3 m"
+        },
+        answer: "B",
+        explanation: "Kontraksi panjang: L = L₀ · √(1 − v²/c²). Untuk v = 0,8c, faktor γ⁻¹ = √(1 − 0,64) = √0,36 = 0,6. Jadi L = 50 m × 0,6 = 30 m."
+      },
+      {
+        id: 31,
+        topik: "Relativitas Khusus",
+        question: "Seorang astronot berangkat ke luar angkasa dengan pesawat berkecepatan 0,6c selama 8 tahun menurut jam di dalam pesawat. Selang waktu perjalanan tersebut menurut pengamat yang diam di Bumi adalah ....",
+        options: {
+          A: "4,8 tahun",
+          B: "6,4 tahun",
+          C: "8,0 tahun",
+          D: "10,0 tahun",
+          E: "12,5 tahun"
+        },
+        answer: "D",
+        explanation: "Dilatasi waktu: Δt = Δt₀ / √(1 − v²/c²). Untuk v = 0,6c, √(1 − 0,36) = √0,64 = 0,8. Maka Δt = 8 / 0,8 = 10,0 tahun."
+      },
+      {
+        id: 32,
+        topik: "Relativitas Khusus",
+        question: "Sebuah partikel bermassa diam m₀ bergerak dengan kecepatan 0,8c. Perbandingan antara energi kinetik relativistik partikel tersebut dengan energi diamnya (Ek : E₀) adalah ....",
+        options: {
+          A: "1 : 3",
+          B: "2 : 3",
+          C: "3 : 4",
+          D: "4 : 5",
+          E: "5 : 3"
+        },
+        answer: "B",
+        explanation: "Untuk v = 0,8c, γ = 1 / √(1 − 0,8²) = 1 / 0,6 = 5/3. Energi total E = γ·E₀ = (5/3)E₀. Energi kinetik Ek = E − E₀ = (5/3 − 1)E₀ = (2/3)E₀. Jadi Ek : E₀ = 2 : 3."
+      },
+      {
+        id: 33,
+        topik: "Relativitas Khusus",
+        question: "Dua pesawat antariksa A dan B bergerak saling mendekati. Menurut pengamat di Bumi, kelajuan pesawat A adalah 0,6c ke kanan dan kelajuan pesawat B adalah 0,8c ke kiri. Kelajuan pesawat A relatif terhadap pesawat B adalah ....",
+        options: {
+          A: "0,20c",
+          B: "0,70c",
+          C: "0,95c",
+          D: "1,12c",
+          E: "1,40c"
+        },
+        answer: "C",
+        explanation: "Penjumlahan kecepatan relativistik (berlawanan arah): v_AB = (v_A + v_B) / (1 + v_A·v_B/c²) = (0,6c + 0,8c) / (1 + 0,6 × 0,8) = 1,4c / 1,48 ≈ 0,946c ≈ 0,95c."
+      },
+
+      // --- BAB 8: FENOMENA KUANTUM (34–37) ---
+      {
+        id: 34,
+        topik: "Fenomena Kuantum",
+        question: "Permukaan sebuah benda hitam sempurna bersuhu mutlak T memancarkan radiasi kalor dengan daya P. Jika suhu mutlak benda tersebut dinaikkan menjadi 2T, daya radiasi yang dipancarkannya menjadi ....",
+        options: {
+          A: "2 P",
+          B: "4 P",
+          C: "8 P",
+          D: "16 P",
+          E: "32 P"
+        },
+        answer: "D",
+        explanation: "Menurut Hukum Stefan-Boltzmann, daya radiasi P = e · σ · A · T⁴, sehingga P sebanding dengan T⁴. Jika T' = 2T, maka P' = (2)⁴ P = 16 P."
+      },
+      {
+        id: 35,
+        topik: "Fenomena Kuantum",
+        question: "Sebuah bintang memancarkan intensitas radiasi maksimum pada panjang gelombang 500 nm. Jika konstanta pergeseran Wien b = 2,90×10⁻³ m·K, suhu permukaan bintang tersebut adalah ....",
+        options: {
+          A: "2.900 K",
+          B: "4.500 K",
+          C: "5.800 K",
+          D: "6.400 K",
+          E: "7.250 K"
+        },
+        answer: "C",
+        explanation: "Hukum Pergeseran Wien: λ_max · T = b. Diketahui λ_max = 500 nm = 5×10⁻⁷ m. Maka T = (2,90×10⁻³) / (5×10⁻⁷) = 0,58×10⁴ = 5.800 K."
+      },
+      {
+        id: 36,
+        topik: "Fenomena Kuantum",
+        question: "Permukaan suatu logam memiliki fungsi kerja 2,2 eV disinari cahaya yang energi fotonnya 3,5 eV. Besar energi kinetik maksimum fotoelektron yang terlepas dari permukaan logam adalah ....",
+        options: {
+          A: "1,3 eV",
+          B: "2,2 eV",
+          C: "3,5 eV",
+          D: "5,7 eV",
+          E: "7,7 eV"
+        },
+        answer: "A",
+        explanation: "Persamaan efek fotolistrik Einstein: Ek_max = E_foton − W₀ = 3,5 eV − 2,2 eV = 1,3 eV."
+      },
+      {
+        id: 37,
+        topik: "Fenomena Kuantum",
+        question: "Sebuah elektron bermassa 9,1×10⁻³¹ kg bergerak dengan kelajuan 2×10⁶ m/s. Jika konstanta Planck h = 6,63×10⁻³⁴ J·s, panjang gelombang de Broglie elektron tersebut mendekati ....",
+        options: {
+          A: "1,82×10⁻¹⁰ m",
+          B: "3,64×10⁻¹⁰ m",
+          C: "7,28×10⁻¹⁰ m",
+          D: "1,45×10⁻⁹ m",
+          E: "3,64×10⁻⁹ m"
+        },
+        answer: "B",
+        explanation: "Panjang gelombang de Broglie: λ = h / (m · v) = (6,63×10⁻³⁴) / (9,1×10⁻³¹ × 2×10⁶) = (6,63×10⁻³⁴) / (1,82×10⁻²⁴) ≈ 3,64×10⁻¹⁰ m."
+      },
+
+      // --- BAB 9: FISIKA INTI & RADIOAKTIVITAS (38–40) ---
+      {
+        id: 38,
+        topik: "Fisika Inti & Radioaktivitas",
+        question: "Inti atom ²³⁸₉₂U mengalami peluruhan radioaktif berturut-turut dengan memancarkan 2 partikel alfa (α) dan 2 partikel beta negatif (β⁻). Nomor atom dan nomor massa inti baru yang terbentuk adalah ....",
+        options: {
+          A: "Z = 88 dan A = 230",
+          B: "Z = 90 dan A = 230",
+          C: "Z = 90 dan A = 234",
+          D: "Z = 92 dan A = 230",
+          E: "Z = 86 dan A = 234"
+        },
+        answer: "B",
+        explanation: "Partikel α = ⁴₂He dan partikel β⁻ = ⁰₋₁e. Reaksi: ²³⁸₉₂U → ᴬ_Z X + 2(⁴₂He) + 2(⁰₋₁e). Kekekalan nomor massa: 238 = A + 2(4) + 2(0) → A = 230. Kekekalan nomor atom: 92 = Z + 2(2) + 2(−1) = Z + 4 − 2 → Z = 90."
+      },
+      {
+        id: 39,
+        topik: "Fisika Inti & Radioaktivitas",
+        question: "Massa inti ⁴₂He adalah 4,0026 sma. Jika massa proton m_p = 1,0073 sma, massa neutron m_n = 1,0087 sma, dan 1 sma setara dengan 931,5 MeV, besar energi ikat inti helium tersebut adalah ....",
+        options: {
+          A: "25,40 MeV",
+          B: "27,39 MeV",
+          C: "28,32 MeV",
+          D: "30,15 MeV",
+          E: "32,60 MeV"
+        },
+        answer: "B",
+        explanation: "Inti ⁴₂He memiliki 2 proton dan 2 neutron. Defek massa Δm = (2·m_p + 2·m_n) − m_inti = (2×1,0073 + 2×1,0087) − 4,0026 = (2,0146 + 2,0174) − 4,0026 = 4,0320 − 4,0026 = 0,0294 sma. Energi ikat E_ikat = Δm × 931,5 MeV = 0,0294 × 931,5 ≈ 27,39 MeV."
+      },
+      {
+        id: 40,
+        topik: "Fisika Inti & Radioaktivitas",
+        question: "Suatu unsur radioaktif memiliki waktu paruh 6 hari. Jika massa mula-mula unsur tersebut adalah 80 gram, massa unsur radioaktif yang tersisa setelah meluruh selama 24 hari adalah ....",
+        options: {
+          A: "2,5 gram",
+          B: "5,0 gram",
+          C: "10,0 gram",
+          D: "20,0 gram",
+          E: "40,0 gram"
+        },
+        answer: "B",
+        explanation: "Banyaknya waktu paruh n = t / T½ = 24 hari / 6 hari = 4 kali. Massa tersisa N = N₀ · (½)ⁿ = 80 × (½)⁴ = 80 × (1/16) = 5,0 gram."
+      }
+    ];
+
+    // State aplikasi
+    let userAnswers = {};
+    let isSubmitted = false;
+    let currentFilter = "all";
+
+    // Render seluruh kartu soal 1-40
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q) => {
+        const card = document.createElement("article");
+        card.id = `question-card-${q.id}`;
+        card.className =
+          "question-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition sm:p-6";
+
+        const optionsHtml = ["A", "B", "C", "D", "E"]
+          .map((letter) => {
+            return `
+              <label
+                id="option-label-${q.id}-${letter}"
+                for="q${q.id}_${letter}"
+                class="option-card flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-700 hover:border-brand-300 hover:bg-brand-50/40 sm:text-[15px]"
+              >
+                <input
+                  type="radio"
+                  id="q${q.id}_${letter}"
+                  name="q${q.id}"
+                  value="${letter}"
+                  onchange="handleSelectOption(${q.id}, '${letter}')"
+                  class="sr-only"
+                />
+                <span
+                  id="option-badge-${q.id}-${letter}"
+                  class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-slate-50 text-xs font-bold text-slate-700 transition"
+                >
+                  ${letter}
+                </span>
+                <span class="flex-1 leading-relaxed">${escapeHtml(q.options[letter])}</span>
+                <span id="option-tag-${q.id}-${letter}" class="hidden shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold"></span>
+              </label>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span
+                id="q-num-pill-${q.id}"
+                class="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-brand-600 px-2.5 text-xs font-extrabold text-white"
+              >
+                ${q.id}
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Soal Nomor ${q.id} dari 40
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                ${escapeHtml(q.topik)}
+              </span>
+              <span
+                id="q-status-badge-${q.id}"
+                class="hidden rounded-full px-2.5 py-1 text-xs font-bold"
+              ></span>
+            </div>
+          </div>
+
+          <h3 class="mt-4 text-base font-semibold leading-relaxed text-slate-900 sm:text-[17px]">
+            ${escapeHtml(q.question)}
+          </h3>
+
+          <div class="mt-4 space-y-2.5" role="radiogroup" aria-label="Pilihan jawaban soal nomor ${q.id}">
+            ${optionsHtml}
+          </div>
+
+          <!-- Pembahasan (Muncul setelah dikumpulkan) -->
+          <div
+            id="explanation-box-${q.id}"
+            class="mt-4 hidden rounded-xl border p-4 text-sm leading-relaxed"
+          ></div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      renderJumpGrid();
+      updateProgressUI();
+    }
+
+    // Escape karakter HTML agar teks & simbol fisika aman ditampilkan
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Menangani pemilihan opsi jawaban sebelum dikumpulkan
+    function handleSelectOption(questionId, letter) {
+      if (isSubmitted) return;
+      userAnswers[questionId] = letter;
+      updateOptionStyles(questionId);
+      updateProgressUI();
+      renderJumpGrid();
+      if (currentFilter === "unanswered") {
+        applyFilter();
+      }
+    }
+
+    // Memperbarui tampilan opsi aktif sebelum submit
+    function updateOptionStyles(questionId) {
+      if (isSubmitted) return;
+      const selected = userAnswers[questionId];
+      ["A", "B", "C", "D", "E"].forEach((letter) => {
+        const label = document.getElementById(`option-label-${questionId}-${letter}`);
+        const badge = document.getElementById(`option-badge-${questionId}-${letter}`);
+        const radio = document.getElementById(`q${questionId}_${letter}`);
+        const isChecked = selected === letter;
+
+        if (radio) radio.checked = isChecked;
+
+        if (isChecked) {
+          label.className =
+            "option-card flex cursor-pointer items-start gap-3.5 rounded-xl border-2 border-brand-600 bg-brand-50/80 p-3.5 text-sm font-medium text-slate-900 shadow-2xs sm:text-[15px]";
+          badge.className =
+            "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-brand-600 bg-brand-600 text-xs font-bold text-white transition";
+        } else {
+          label.className =
+            "option-card flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-700 hover:border-brand-300 hover:bg-brand-50/40 sm:text-[15px]";
+          badge.className =
+            "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-slate-50 text-xs font-bold text-slate-700 transition";
+        }
+      });
+    }
+
+    // Memperbarui progress bar dan jumlah terjawab
+    function updateProgressUI() {
+      const total = QUESTIONS.length;
+      const answered = Object.keys(userAnswers).length;
+      const remaining = total - answered;
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById("answeredCountText").textContent = answered;
+      document.getElementById("remainingBadge").textContent = `Sisa: ${remaining}`;
+      document.getElementById("progressPercentText").textContent = `${pct}%`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+      document.getElementById("filterUnansweredNum").textContent = remaining;
+    }
+
+    // Render grid navigasi cepat 1-40
+    function renderJumpGrid() {
+      const grid = document.getElementById("jumpGrid");
+      grid.innerHTML = "";
+
+      QUESTIONS.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.title = `Ke soal nomor ${q.id} (${q.topik})`;
+
+        let cls =
+          "flex h-8 w-full items-center justify-center rounded-lg text-xs font-bold transition ";
+
+        if (isSubmitted) {
+          const picked = userAnswers[q.id];
+          if (picked === q.answer) {
+            cls += "bg-emerald-600 text-white hover:bg-emerald-700";
+          } else {
+            cls += "bg-rose-600 text-white hover:bg-rose-700";
+          }
+        } else if (userAnswers[q.id]) {
+          cls += "bg-brand-600 text-white hover:bg-brand-700";
+        } else {
+          cls += "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100";
+        }
+
+        btn.className = cls;
+        btn.onclick = () => {
+          const target = document.getElementById(`question-card-${q.id}`);
+          if (target) {
+            if (target.classList.contains("hidden")) {
+              setFilter("all");
+            }
+            const headerOffset = 88;
+            const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+            window.scrollTo({
+              top: elementPosition - headerOffset,
+              behavior: "smooth"
+            });
+            document.getElementById("jumpDrawer").classList.add("hidden");
+          }
+        };
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleJumpDrawer() {
+      const drawer = document.getElementById("jumpDrawer");
+      drawer.classList.toggle("hidden");
+    }
+
+    // Modal konfirmasi non-blocking jika masih ada soal kosong
+    function showNoticeModal({ title, message, actions }) {
+      const modal = document.getElementById("noticeModal");
+      document.getElementById("noticeTitle").textContent = title;
+      document.getElementById("noticeMessage").textContent = message;
+      const actionsEl = document.getElementById("noticeActions");
+      actionsEl.innerHTML = "";
+
+      actions.forEach((act) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = act.label;
+        btn.className = act.className;
+        btn.onclick = () => {
+          closeNoticeModal();
+          if (act.onClick) act.onClick();
+        };
+        actionsEl.appendChild(btn);
+      });
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeNoticeModal() {
+      const modal = document.getElementById("noticeModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Validasi & kumpulkan kuis
+    function submitQuiz() {
+      if (isSubmitted) {
+        document.getElementById("resultSummaryCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      const answeredCount = Object.keys(userAnswers).length;
+      const unansweredCount = QUESTIONS.length - answeredCount;
+
+      if (unansweredCount > 0) {
+        showNoticeModal({
+          title: "Masih Ada Soal Belum Dijawab",
+          message: `Anda baru menjawab ${answeredCount} dari 40 soal (masih ada ${unansweredCount} soal kosong). Soal yang tidak dijawab akan dihitung salah. Apakah Anda tetap ingin mengirim dan melihat nilai sekarang?`,
+          actions: [
+            {
+              label: "Kembali Periksa",
+              className: "rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50",
+              onClick: () => {}
+            },
+            {
+              label: "Ya, Kirim Sekarang",
+              className: "rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-700",
+              onClick: () => finalizeSubmission()
+            }
+          ]
+        });
+        return;
+      }
+
+      finalizeSubmission();
+    }
+
+    // Hitung skor dan tampilkan evaluasi per soal
+    function finalizeSubmission() {
+      isSubmitted = true;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      QUESTIONS.forEach((q) => {
+        const picked = userAnswers[q.id] || null;
+        const isCorrect = picked === q.answer;
+
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          wrongCount++;
+          if (!picked) unansweredCount++;
+        }
+
+        // Kunci input radio setelah dikumpulkan
+        ["A", "B", "C", "D", "E"].forEach((letter) => {
+          const radio = document.getElementById(`q${q.id}_${letter}`);
+          const label = document.getElementById(`option-label-${q.id}-${letter}`);
+          const badge = document.getElementById(`option-badge-${q.id}-${letter}`);
+          const tag = document.getElementById(`option-tag-${q.id}-${letter}`);
+
+          if (radio) radio.disabled = true;
+          label.classList.remove("cursor-pointer", "hover:border-brand-300", "hover:bg-brand-50/40");
+          label.classList.add("cursor-default");
+
+          tag.className = "hidden shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold";
+          tag.textContent = "";
+
+          if (letter === q.answer) {
+            label.className =
+              "option-card flex cursor-default items-start gap-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 p-3.5 text-sm font-semibold text-emerald-950 sm:text-[15px]";
+            badge.className =
+              "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-600 bg-emerald-600 text-xs font-bold text-white";
+            tag.className =
+              "shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white";
+            tag.textContent = picked === letter ? "Jawaban Anda (Benar)" : "Kunci Jawaban";
+          } else if (picked === letter && letter !== q.answer) {
+            label.className =
+              "option-card flex cursor-default items-start gap-3.5 rounded-xl border-2 border-rose-600 bg-rose-50 p-3.5 text-sm font-semibold text-rose-950 sm:text-[15px]";
+            badge.className =
+              "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rose-600 bg-rose-600 text-xs font-bold text-white";
+            tag.className =
+              "shrink-0 rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white";
+            tag.textContent = "Pilihan Anda (Salah)";
+          } else {
+            label.className =
+              "option-card flex cursor-default items-start gap-3.5 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 text-sm text-slate-500 sm:text-[15px]";
+            badge.className =
+              "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-500";
+          }
+        });
+
+        // Gaya kartu soal & lencana status Benar/Salah
+        const card = document.getElementById(`question-card-${q.id}`);
+        const numPill = document.getElementById(`q-num-pill-${q.id}`);
+        const statusBadge = document.getElementById(`q-status-badge-${q.id}`);
+        const expBox = document.getElementById(`explanation-box-${q.id}`);
+
+        statusBadge.classList.remove("hidden");
+        expBox.classList.remove("hidden");
+
+        if (isCorrect) {
+          card.className =
+            "question-card rounded-2xl border-2 border-emerald-200 bg-white p-5 shadow-sm transition sm:p-6";
+          numPill.className =
+            "inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-emerald-600 px-2.5 text-xs font-extrabold text-white";
+          statusBadge.className =
+            "rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800 ring-1 ring-inset ring-emerald-300";
+          statusBadge.textContent = "✓ BENAR";
+
+          expBox.className =
+            "mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-relaxed text-slate-800";
+          expBox.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-emerald-900">
+              <span>Kunci Jawaban: ${q.answer}</span>
+              <span class="text-xs font-semibold text-emerald-700">Jawaban Anda Tepat</span>
+            </div>
+            <p class="mt-1.5 text-slate-700"><strong class="text-slate-900">Pembahasan &amp; Rumus:</strong> ${escapeHtml(q.explanation)}</p>
+          `;
+        } else {
+          card.className =
+            "question-card rounded-2xl border-2 border-rose-200 bg-white p-5 shadow-sm transition sm:p-6";
+          numPill.className =
+            "inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-rose-600 px-2.5 text-xs font-extrabold text-white";
+          statusBadge.className =
+            "rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold text-rose-800 ring-1 ring-inset ring-rose-300";
+          statusBadge.textContent = picked ? "✕ SALAH" : "✕ SALAH (TIDAK DIJAWAB)";
+
+          expBox.className =
+            "mt-4 rounded-xl border border-rose-200 bg-rose-50/60 p-4 text-sm leading-relaxed text-slate-800";
+          expBox.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-emerald-800">Kunci Jawaban Benar: ${q.answer}</span>
+              <span class="text-xs font-bold text-rose-700">Jawaban Anda: ${picked ? picked : "Tidak dijawab"}</span>
+            </div>
+            <p class="mt-1.5 text-slate-700"><strong class="text-slate-900">Pembahasan &amp; Rumus:</strong> ${escapeHtml(q.explanation)}</p>
+          `;
+        }
+      });
+
+      // Hitung nilai skala 0-100 dari 40 soal
+      const score = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      // Update ringkasan hasil
+      const nameVal = document.getElementById("participantName").value.trim();
+      const classVal = document.getElementById("participantClass").value.trim();
+      let identityLabel = "Ringkasan Nilai Peserta";
+      if (nameVal && classVal) {
+        identityLabel = `${nameVal} (${classVal})`;
+      } else if (nameVal) {
+        identityLabel = nameVal;
+      } else if (classVal) {
+        identityLabel = `Peserta Kelas ${classVal}`;
+      }
+
+      document.getElementById("resultParticipantTitle").textContent = identityLabel;
+      document.getElementById("scoreValue").textContent = score;
+      document.getElementById("correctCountDisplay").textContent = correctCount;
+      document.getElementById("wrongCountDisplay").textContent = wrongCount;
+      document.getElementById("unansweredCountDisplay").textContent = unansweredCount;
+
+      const badgeEl = document.getElementById("resultAchievementBadge");
+      const encourageEl = document.getElementById("resultEncouragementText");
+
+      if (score >= 85) {
+        badgeEl.className =
+          "mt-2 inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800 ring-1 ring-inset ring-emerald-300";
+        badgeEl.textContent = "Sangat Baik — Penguasaan Konsep & Hitungan Fisika Prima";
+        encourageEl.textContent =
+          "Luar biasa! Pemahaman konsep dan ketelitian perhitungan Fisika Kelas XII Anda sangat kuat. Tinjau kembali pembahasan pada soal yang belum tepat untuk menyempurnakan persiapan ujian.";
+      } else if (score >= 70) {
+        badgeEl.className =
+          "mt-2 inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-extrabold text-brand-800 ring-1 ring-inset ring-brand-300";
+        badgeEl.textContent = "Baik — Lulus KKM / Capaian Memadai";
+        encourageEl.textContent =
+          "Bagus! Sebagian besar materi telah Anda kuasai. Gunakan tombol filter 'Jawaban Salah Saja' untuk mempelajari ulang langkah penurunan rumus dan konversi satuan pada soal yang keliru.";
+      } else {
+        badgeEl.className =
+          "mt-2 inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800 ring-1 ring-inset ring-amber-300";
+        badgeEl.textContent = "Perlu Latihan Lanjutan — Pelajari Pembahasan Rumus";
+        encourageEl.textContent =
+          "Terus semangat! Perhatikan konversi satuan (cm ke m, μF ke F, mA ke A) serta rumus dasar tiap bab pada kotak pembahasan di bawah setiap soal, lalu klik 'Ulangi Latihan' untuk menguji kembali pemahaman Anda.";
+      }
+
+      // Tampilkan tombol filter Salah & Benar serta legenda navigasi
+      document.getElementById("filter-wrong").classList.remove("hidden");
+      document.getElementById("filter-wrong").classList.add("inline-flex");
+      document.getElementById("filter-correct").classList.remove("hidden");
+      document.getElementById("filter-correct").classList.add("inline-flex");
+      document.getElementById("filterWrongNum").textContent = wrongCount;
+      document.getElementById("filterCorrectNum").textContent = correctCount;
+
+      document.getElementById("legendCorrect").classList.remove("hidden");
+      document.getElementById("legendCorrect").classList.add("inline-flex");
+      document.getElementById("legendWrong").classList.remove("hidden");
+      document.getElementById("legendWrong").classList.add("inline-flex");
+
+      document.getElementById("submitBtn").textContent = "Lihat Ringkasan Nilai";
+      document.getElementById("submitHelperTitle").textContent = "Latihan telah dikumpulkan";
+      document.getElementById("submitHelperDesc").textContent =
+        "Setiap soal telah dinilai lengkap dengan kunci jawaban dan langkah pembahasannya.";
+
+      document.getElementById("resultSummaryCard").classList.remove("hidden");
+      renderJumpGrid();
+      setFilter("all");
+      document.getElementById("resultSummaryCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Mengatur filter tampilan soal
+    function setFilter(filterName) {
+      currentFilter = filterName;
+
+      const buttons = {
+        all: document.getElementById("filter-all"),
+        unanswered: document.getElementById("filter-unanswered"),
+        wrong: document.getElementById("filter-wrong"),
+        correct: document.getElementById("filter-correct")
+      };
+
+      Object.entries(buttons).forEach(([key, btn]) => {
+        if (!btn) return;
+        const isActive = key === filterName;
+        if (key === "all") {
+          btn.className = isActive
+            ? "filter-btn rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition sm:text-sm"
+            : "filter-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:text-sm";
+        } else if (key === "unanswered") {
+          btn.className = isActive
+            ? "filter-btn rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition sm:text-sm"
+            : "filter-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:text-sm";
+        } else if (key === "wrong") {
+          btn.className = isActive
+            ? "filter-btn inline-flex rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition sm:text-sm"
+            : "filter-btn inline-flex rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 sm:text-sm";
+        } else if (key === "correct") {
+          btn.className = isActive
+            ? "filter-btn inline-flex rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition sm:text-sm"
+            : "filter-btn inline-flex rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 sm:text-sm";
+        }
+      });
+
+      applyFilter();
+    }
+
+    // Menerapkan visibilitas soal berdasarkan filter aktif
+    function applyFilter() {
+      let visibleCount = 0;
+      const infoEl = document.getElementById("activeFilterInfo");
+
+      QUESTIONS.forEach((q) => {
+        const card = document.getElementById(`question-card-${q.id}`);
+        const picked = userAnswers[q.id] || null;
+        const isCorrect = picked === q.answer;
+        let show = true;
+
+        if (currentFilter === "unanswered") {
+          show = !picked;
+        } else if (currentFilter === "wrong" && isSubmitted) {
+          show = !isCorrect;
+        } else if (currentFilter === "correct" && isSubmitted) {
+          show = isCorrect;
+        }
+
+        if (show) {
+          card.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+      const emptyState = document.getElementById("emptyFilterState");
+      const emptyDesc = document.getElementById("emptyFilterDesc");
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove("hidden");
+        if (currentFilter === "unanswered") {
+          emptyDesc.textContent = "Semua 40 soal sudah terjawab.";
+        } else if (currentFilter === "wrong") {
+          emptyDesc.textContent = "Sempurna! Tidak ada jawaban yang salah pada latihan ini.";
+        } else if (currentFilter === "correct") {
+          emptyDesc.textContent = "Belum ada jawaban yang benar. Silakan ulangi latihan dan pelajari pembahasannya.";
+        } else {
+          emptyDesc.textContent = "Tidak ada soal yang ditampilkan.";
+        }
+      } else {
+        emptyState.classList.add("hidden");
+      }
+
+      if (currentFilter === "all") {
+        infoEl.textContent = "Menampilkan seluruh soal 1–40";
+      } else if (currentFilter === "unanswered") {
+        infoEl.textContent = `Menampilkan ${visibleCount} soal belum terjawab`;
+      } else if (currentFilter === "wrong") {
+        infoEl.textContent = `Menampilkan ${visibleCount} soal dengan jawaban salah`;
+      } else if (currentFilter === "correct") {
+        infoEl.textContent = `Menampilkan ${visibleCount} soal dengan jawaban benar`;
+      }
+    }
+
+    // Reset kuis untuk mengulang latihan
+    function retryQuiz() {
+      userAnswers = {};
+      isSubmitted = false;
+      currentFilter = "all";
+
+      document.getElementById("resultSummaryCard").classList.add("hidden");
+      document.getElementById("filter-wrong").classList.add("hidden");
+      document.getElementById("filter-wrong").classList.remove("inline-flex");
+      document.getElementById("filter-correct").classList.add("hidden");
+      document.getElementById("filter-correct").classList.remove("inline-flex");
+
+      document.getElementById("legendCorrect").classList.add("hidden");
+      document.getElementById("legendCorrect").classList.remove("inline-flex");
+      document.getElementById("legendWrong").classList.add("hidden");
+      document.getElementById("legendWrong").classList.remove("inline-flex");
+
+      document.getElementById("submitBtn").innerHTML = `
+        <span>Kirim / Selesai &amp; Lihat Nilai</span>
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      `;
+      document.getElementById("submitHelperTitle").textContent = "Siap mengumpulkan jawaban?";
+      document.getElementById("submitHelperDesc").textContent =
+        "Nilai otomatis (skala 0–100), kunci jawaban, dan pembahasan rumus akan langsung ditampilkan.";
+
+      renderQuestions();
+      setFilter("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    document.addEventListener("DOMContentLoaded", () => {
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
